@@ -1,21 +1,44 @@
-// 실제 총기 목록: [id,이름,분류,탄종,RPM,장탄수,데미지배율,사격모드,무게kg,반동,펠릿수,내장소음기]
+// 총기: [id,이름,분류,탄종,RPM,장탄수,데미지배율,사격모드,무게kg,반동,펠릿수,내장소음기]
 const R=a=>a.map(([id,name,type,cal,rpm,mag,sc,mode,wt,rec,pel,sup])=>({id,name,type,cal,rpm,mag,sc,mode,wt,rec,pel:pel||1,sup:!!sup}));
+const A5='5.56x45mm',A7='7.62x51mm',A9='9x19mm';
 const GUNS=R([
-['m16a2','M16A2','ar','5.56x45mm',800,30,1,'burst',3.9,30],['m4a1','M4A1','ar','5.56x45mm',800,30,1,'auto',3.0,32],['mk18','MK18','ar','5.56x45mm',800,30,1,'auto',2.8,34],
-['g36ka2','G36KA2','ar','5.56x45mm',750,30,1,'auto',3.6,28],['auga3','AUG-A3','ar','5.56x45mm',680,30,1,'auto',3.6,30],['scarl','SCAR-L','ar','5.56x45mm',625,30,1,'auto',3.5,33],
-['famas','FAMAS F1','ar','5.56x45mm',1000,25,1,'auto',3.6,38],['ak74m','AK-74M','ar','5.45x39mm',650,30,1,'auto',3.6,40],['ak103','AK-103','ar','7.62x39mm',600,30,1.25,'auto',3.6,50],
-['asval','AS Val','ar','9x39mm',900,20,1,'auto',2.6,30,1,1],['mk17','Mk17 Mod 0','br','7.62x51mm',650,20,1.4,'auto',4.0,55],['sa58','SA58','br','7.62x51mm',700,20,1.4,'auto',4.3,58],
-['mp5a4','MP5A4','smg','9x19mm',800,30,.7,'auto',2.5,20],['mp7a1','MP7A1','smg','4.6x30mm',950,40,.6,'auto',1.9,18],['p90','P90','smg','5.7x28mm',900,50,.65,'auto',2.6,16],['ump45','UMP45','smg','.45 ACP',600,25,.85,'auto',2.5,24],
-['m110','M110','dmr','7.62x51mm',300,20,1.5,'semi',6.9,35],['svds','SVDS','dmr','7.62x54mmR',300,10,1.6,'semi',4.4,40],['vss','VSS Vintorez','dmr','9x39mm',900,20,1.1,'auto',2.6,22,1,1],
-['m24','M24','sr','7.62x51mm',40,5,2.4,'semi',5.5,60],['l115a1','L115A1','sr','.338 Lapua',40,5,3,'semi',6.9,70],['hecate','Hécate II','sr','12.7x99mm',70,7,5,'semi',13.5,90],
+['m16a2','M16A2','ar',A5,800,30,1,'burst',3.9,30],['m16a4','M16A4','ar',A5,800,30,1,'burst',3.9,29],['m4a1','M4A1','ar',A5,800,30,1,'auto',3,32],['mk18','MK18','ar',A5,800,30,1,'auto',2.8,34],
+['rf416','RF 416 A5','ar',A5,800,30,1,'auto',3.4,30],['scarl','SCAR-L','ar',A5,625,30,1,'auto',3.5,33],['g36ka2','G36KA2','ar',A5,750,30,1,'auto',3.6,28],['auga3','AUG-A3','ar',A5,680,30,1,'auto',3.6,30],
+['famas','FAMAS F1','ar',A5,1000,25,1,'auto',3.6,38],['l85a2','L85A2','ar',A5,700,30,1,'auto',3.8,32],['c7a2','C7A2','ar',A5,800,30,1,'auto',3.4,31],['type20','Type 20','ar',A5,750,30,1,'auto',3.5,30],
+['stgw07k','Stgw 07k','ar',A5,700,30,1,'auto',3.3,30],['ak5c','AK 5C','ar',A5,650,30,1,'auto',3.8,33],['ak74m','AK-74M','ar','5.45x39mm',650,30,1,'auto',3.6,40],['ak105','AK-105','ar','5.45x39mm',650,30,1,'auto',3.3,40],
+['aks74un','AKS-74UN','ar','5.45x39mm',650,30,1,'auto',2.7,44],['ak101','AK-101','ar',A5,600,30,1,'auto',3.6,38],['ak103','AK-103','ar','7.62x39mm',600,30,1.25,'auto',3.6,50],['ots14','OTs-14-1A','ar','7.62x39mm',600,30,1.2,'auto',2.8,48],
+['asval','AS Val','ar','9x39mm',900,20,1,'auto',2.6,30,1,1],['sr3mp','SR-3MP','ar','9x39mm',900,20,1,'auto',2.2,34],
+['mk17','Mk17 Mod 0','br',A7,650,20,1.4,'auto',4,55],['sa58','SA58','br',A7,700,20,1.4,'auto',4.3,58],
+['pp2000','PP-2000','smg',A9,650,30,.7,'auto',1.4,22],['mp9n','MP9-N','smg',A9,900,30,.7,'auto',2.4,18],['mp5a4','MP5A4','smg',A9,800,30,.7,'auto',2.5,20],['mp7a1','MP7A1','smg','4.6x30mm',950,40,.6,'auto',1.9,18],
+['mp7a2','MP7A2','smg','4.6x30mm',950,40,.6,'auto',1.9,17],['p90','P90','smg','5.7x28mm',900,50,.65,'auto',2.6,16],['ump45','UMP45','smg','.45 ACP',600,25,.85,'auto',2.5,24],['sr2mp','SR-2MP','smg','9x21mm',900,30,.75,'auto',1.8,20],
+['m110','M110','dmr',A7,300,20,1.5,'semi',6.9,35],['m110a3','M110A3','dmr','6.5x48mm',300,20,1.5,'semi',7.1,33],['g28','G28','dmr',A7,300,20,1.5,'semi',6,36],['ots03','OTs-03','dmr','7.62x54mmR',300,10,1.6,'semi',4,40],
+['svds','SVDS','dmr','7.62x54mmR',300,10,1.6,'semi',4.4,40],['vss','VSS Vintorez','dmr','9x39mm',900,20,1.1,'auto',2.6,22,1,1],
+['m24','M24','sr',A7,40,5,2.4,'semi',5.5,60],['ultima','Ultima Ratio','sr',A7,40,5,2.4,'semi',5.8,58],['g22a2','G22A2','sr','.300 Win Mag',40,5,2.8,'semi',6,62],['m2010','M2010','sr','.300 Win Mag',40,5,2.8,'semi',5.4,62],
+['l115a1','L115A1','sr','.338 Lapua',40,5,3,'semi',6.9,70],['hecate','Hécate II','sr','12.7x99mm',70,7,5,'semi',13.5,90],
 ['m1014','M1014','sg','12ga',180,7,.22,'semi',3.8,50,8],['m590','M590A1','sg','12ga',70,8,.26,'semi',3.2,50,8],['saiga12','Saiga-12','sg','12ga',380,8,.2,'auto',3.6,45,8],
-['m249','M249','lmg','5.56x45mm',800,100,1,'auto',7.5,45],['pkm','PKM','lmg','7.62x54mmR',650,100,1.4,'auto',8.4,60],
-['g17','G17 Gen3','pt','9x19mm',400,17,.7,'semi',.9,20],['m45a1','M45A1','pt','.45 ACP',350,7,.9,'semi',1.1,26],['deagle','Deagle Mk XIX','pt','.44 Magnum',200,8,1.6,'semi',2,45],['python','Colt Python','pt','.357 Magnum',150,6,1.4,'semi',1.2,40]
+['m249','M249','lmg',A5,800,100,1,'auto',7.5,45],['pkm','PKM','lmg','7.62x54mmR',650,100,1.4,'auto',8.4,60],
+// 보조무기(권총)
+['g17','G17 Gen3','pt',A9,400,17,.7,'semi',.9,20],['hp','HP','pt',A9,380,13,.7,'semi',1,22],['m17','M17','pt',A9,400,17,.7,'semi',.9,20],['m9','M9','pt',A9,380,15,.7,'semi',1,21],
+['m9a1','M9A1','pt',A9,380,15,.7,'semi',1.1,21],['mk25','Mk 25 Mod 0','pt',A9,380,15,.7,'semi',1,21],['mk27','Mk27 Mod 2','pt',A9,400,15,.7,'semi',1,20],['model75b','Model 75 B','pt',A9,380,16,.7,'semi',1,22],
+['v226r','V226R','pt',A9,380,15,.7,'semi',1,21],['v320','V320','pt',A9,400,17,.7,'semi',.9,20],['m45a1','M45A1','pt','.45 ACP',350,7,.9,'semi',1.1,26],['usp45','USP45 Tactical','pt','.45 ACP',350,12,.9,'semi',1.2,26],
+['op1911','Operator 1911','pt','.45 ACP',350,7,.9,'semi',1.1,27],['apb','APB','pt','9x18mm',420,20,.65,'semi',1.5,20],['pm','PM','pt','9x18mm',380,8,.65,'semi',.7,22],['deagle','Deagle Mk XIX','pt','.44 Magnum',200,8,1.6,'semi',2,45],
+['python','Colt Python','pt','.357 Magnum',150,6,1.4,'semi',1.2,40]
 ]);
+// 근접무기: [이름,피해,사거리,쿨타임ms]
+const MELEE={m9:['M9 총검',35,56,450],machete:['마체테',45,66,600],tomahawk:['다운레인지 토마호크',75,66,800],taiga:['UVSR TAIGA-1',45,66,600],sofcat:['SOFCAT 단검',34,52,380],mi211:['MI211 나이프',35,54,420],sealpup:['SOF Seal Pup',40,58,450],halligan:['핼리건 바',60,72,900]};
 const SIGHT={iron:['아이언사이트',1.25,.62,1000],red:['레드닷',1.4,.5,1100],holo:['홀로그래픽',1.5,.45,1100],acog:['ACOG 4x',2,.3,1300],scope:['8x 스코프',2.8,.17,1800]};
 const ATT={sight:Object.fromEntries(Object.entries(SIGHT).map(([k,v])=>[k,v[0]])),muzzle:{none:'없음',flash:'소염기',comp:'보정기(반동↓)',sup:'소음기(총성↓)'},grip:{none:'없음',vert:'수직 손잡이(반동↓)',angled:'앵글 손잡이',laser:'레이저(탄퍼짐↓)'},mag:{std:'기본 탄창',ext:'확장 탄창(+33%)'},stock:{std:'기본',light:'경량(가속↑)',cheek:'칙패드(탄퍼짐↓)'},paint:{black:'블랙',fde:'FDE',od:'올리브',grey:'그레이'}};
-const GEAR={ear:{none:'없음',plug:'전술 귀마개',headset:'전자식 헤드셋'},cloth:{green:'우드랜드',desert:'데저트',black:'블랙 택티컬',grey:'어반 그레이'},hat:{none:'없음',cap:'야구모자',boonie:'부니햇',beret:'베레모',helmet:'전투 헬멧(헤드샷↓)'},bag:{none:'없음(여분탄창 1)',small:'소형 배낭(탄창 3)',large:'대형 배낭(탄창 5, 이속↓)'}};
-const EAR={none:1,plug:.55,headset:.25};
+const GEAR={
+hat:{none:'없음',cap:'야구모자',boonie:'부니햇',beret:'베레모',bandana:'반다나',beanie:'비니',helmet:'전투 헬멧 (헤드샷 -30%)'},
+ear:{none:'없음',foam:'폼 귀마개 (이명 -30%)',plug:'전술 귀마개 (이명 -45%)',headset:'전자식 헤드셋 (이명 -75%)'},
+cloth:{green:'우드랜드',desert:'데저트',black:'블랙 택티컬',grey:'어반 그레이',multicam:'멀티캠 위장',snow:'스노 위장'},
+vest:{none:'없음',light:'경량 방탄조끼 (몸·팔 -15%)',plate:'플레이트 캐리어 (몸·팔 -30%, 이속 -5%)'},
+glove:{none:'맨손',tact:'전술 장갑 (재장전 -8%)',pro:'슈팅 장갑 (재장전 -15%)'},
+eyes:{none:'없음',glasses:'보호안경',goggle:'전술 고글',nvg:'야간투시경 (장식)'},
+mask:{none:'없음',bala:'발라클라바',gas:'방독면',shemagh:'쉬마그'},
+boot:{combat:'블랙 전투화',desert:'데저트 부츠',green:'OD 부츠'},
+bag:{none:'없음 (여분 탄창 1)',small:'소형 배낭 (탄창 3)',assault:'어썰트 팩 (탄창 4)',large:'대형 배낭 (탄창 5, 이속 -4%)'}};
+const EAR={none:1,foam:.7,plug:.55,headset:.25},VEST={none:1,light:.85,plate:.7},GLV={none:1,tact:.92,pro:.85};
 const defAtt=t=>({sight:t=='sr'?'scope':t=='dmr'?'acog':t=='pt'?'iron':'red',muzzle:'none',grip:'none',mag:'std',stock:'std',paint:'black'});
 const ok=(t,s,v)=>{if(!ATT[s]||!Object.hasOwn(ATT[s],v))return false;if(t=='pt'&&(s=='grip'||s=='stock'))return v=='none'||v=='std';if(['pt','smg','sg'].includes(t)&&s=='sight'&&(v=='acog'||v=='scope'))return false;return true};
-module.exports={GUNS,SIGHT,ATT,GEAR,EAR,defAtt,ok};
+module.exports={GUNS,MELEE,SIGHT,ATT,GEAR,EAR,VEST,GLV,defAtt,ok};
