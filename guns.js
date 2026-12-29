@@ -26,8 +26,15 @@ const GUNS=R([
 ]);
 // 근접무기: [이름,피해,사거리,쿨타임ms]
 const MELEE={m9:['M9 총검',35,56,450],machete:['마체테',45,66,600],tomahawk:['다운레인지 토마호크',75,66,800],taiga:['UVSR TAIGA-1',45,66,600],sofcat:['SOFCAT 단검',34,52,380],mi211:['MI211 나이프',35,54,420],sealpup:['SOF Seal Pup',40,58,450],halligan:['핼리건 바',60,72,900]};
-const SIGHT={iron:['아이언사이트',1.25,.62,1000],red:['레드닷',1.4,.5,1100],holo:['홀로그래픽',1.5,.45,1100],acog:['ACOG 4x',2,.3,1300],scope:['8x 스코프',2.8,.17,1800]};
-const ATT={sight:Object.fromEntries(Object.entries(SIGHT).map(([k,v])=>[k,v[0]])),muzzle:{none:'없음',flash:'소염기',comp:'보정기(반동↓)',sup:'소음기(총성↓)'},grip:{none:'없음',vert:'수직 손잡이(반동↓)',angled:'앵글 손잡이',laser:'레이저(탄퍼짐↓)'},mag:{std:'기본 탄창',ext:'확장 탄창(+33%)'},stock:{std:'기본',light:'경량(가속↑)',cheek:'칙패드(탄퍼짐↓)'},paint:{black:'블랙',fde:'FDE',od:'올리브',grey:'그레이'}};
+const SIGHT={iron:['아이언사이트',1.25,.62,1000],red:['레드닷',1.4,.5,1100],mini:['미니 레드닷',1.35,.52,1050],holo:['홀로그래픽',1.5,.45,1100],prism:['프리즘 3x',1.75,.38,1200],acog:['ACOG 4x',2,.3,1300],vari:['6x 가변 스코프',2.4,.22,1500],scope:['8x 스코프',2.8,.17,1800]};
+const ATT={sight:Object.fromEntries(Object.entries(SIGHT).map(([k,v])=>[k,v[0]])),
+muzzle:{none:'없음',flash:'소염기',comp:'보정기(반동↓)',brake:'머즐 브레이크(반동↓↓)',sup:'소음기(총성↓)',lsup:'경량 소음기(총성↓)',choke:'초크(산탄 퍼짐↓, 샷건)'},
+barrel:{std:'기본 총열',long:'장총열(탄퍼짐↓, 가속↓)',short:'단총열(가속↑, 탄퍼짐↑)',heavy:'중량 총열(반동↓, 가속↓)'},
+grip:{none:'없음',vert:'수직 손잡이(반동↓)',angled:'앵글 손잡이',half:'하프 스톱(반동↓)',laser:'레이저(탄퍼짐↓)',bipod:'양각대(정지 시 탄퍼짐↓)',light:'플래시라이트'},
+mag:{std:'기본 탄창',ext:'확장 탄창(+33%)',drum:'드럼 탄창(2배, 재장전↓)',fast:'퀵드로우 탄창(재장전↑)'},
+stock:{std:'기본',light:'경량(가속↑)',cheek:'칙패드(탄퍼짐↓)',heavy:'중량(반동↓, 가속↓)',skel:'스켈레톤(반동 소폭↓)',fold:'접이식(가속↑, 탄퍼짐↑)'},
+ammo:{std:'일반탄',ap:'철갑탄(조끼 효과↓)',hp:'할로포인트(피해 +12%)',sub:'아음속탄(총성↓, 탄퍼짐↓, 피해 -10%)'},
+paint:{black:'블랙',fde:'FDE',od:'올리브',grey:'그레이',navy:'네이비',red:'레드',gold:'골드',white:'화이트'}};
 const GEAR={
 hat:{none:'없음',cap:'야구모자',boonie:'부니햇',beret:'베레모',bandana:'반다나',beanie:'비니',helmet:'전투 헬멧 (헤드샷 -30%)'},
 ear:{none:'없음',foam:'폼 귀마개 (이명 -30%)',plug:'전술 귀마개 (이명 -45%)',headset:'전자식 헤드셋 (이명 -75%)'},
@@ -39,6 +46,12 @@ mask:{none:'없음',bala:'발라클라바',gas:'방독면',shemagh:'쉬마그'},
 boot:{combat:'블랙 전투화',desert:'데저트 부츠',green:'OD 부츠'},
 bag:{none:'없음 (여분 탄창 1)',small:'소형 배낭 (탄창 3)',assault:'어썰트 팩 (탄창 4)',large:'대형 배낭 (탄창 5, 이속 -4%)'}};
 const EAR={none:1,foam:.7,plug:.55,headset:.25},VEST={none:1,light:.85,plate:.7},GLV={none:1,tact:.92,pro:.85};
-const defAtt=t=>({sight:t=='sr'?'scope':t=='dmr'?'acog':t=='pt'?'iron':'red',muzzle:'none',grip:'none',mag:'std',stock:'std',paint:'black'});
-const ok=(t,s,v)=>{if(!ATT[s]||!Object.hasOwn(ATT[s],v))return false;if(t=='pt'&&(s=='grip'||s=='stock'))return v=='none'||v=='std';if(['pt','smg','sg'].includes(t)&&s=='sight'&&(v=='acog'||v=='scope'))return false;return true};
+const defAtt=t=>({sight:t=='sr'?'scope':t=='dmr'?'acog':t=='pt'?'iron':'red',muzzle:'none',grip:'none',mag:'std',stock:'std',barrel:'std',ammo:'std',paint:'black'});
+const ok=(t,s,v)=>{if(!ATT[s]||!Object.hasOwn(ATT[s],v))return false;
+ if(t=='pt'){if(s=='grip'||s=='stock'||s=='barrel')return v=='none'||v=='std';if(s=='sight')return['iron','red','holo','mini'].includes(v);if(s=='mag')return['std','ext','fast'].includes(v)}
+ if(s=='sight'&&(t=='smg'||t=='sg'))return['iron','red','holo','mini','prism'].includes(v);
+ if(s=='muzzle'&&v=='choke')return t=='sg';
+ if(s=='mag'&&v=='drum')return['ar','br','smg','lmg'].includes(t);
+ if(s=='ammo'&&t=='sg')return v=='std';
+ return true};
 module.exports={GUNS,MELEE,SIGHT,ATT,GEAR,EAR,VEST,GLV,defAtt,ok};
