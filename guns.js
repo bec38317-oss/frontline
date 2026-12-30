@@ -54,4 +54,25 @@ const ok=(t,s,v)=>{if(!ATT[s]||!Object.hasOwn(ATT[s],v))return false;
  if(s=='mag'&&v=='drum')return['ar','br','smg','lmg'].includes(t);
  if(s=='ammo'&&t=='sg')return v=='std';
  return true};
-module.exports={GUNS,MELEE,SIGHT,ATT,GEAR,EAR,VEST,GLV,defAtt,ok};
+// 외형 정의: 분류별 기본값(TD)과 총기별 덮어쓰기(LOOK). L=전장, bl=총열, h=높이, st=개머리판
+// stk 개머리판: fix 고정 / tele 신축 / fold 측면 접이 / wire 와이어 / wood 목재 / bolt 볼트액션 샤시 / bull 불펍
+// mg 탄창: stanag 직선 / g36 반투명 / ak 바나나 / box 직선 박스 / short 단탄창 / curved MP5식 / belt 벨트박스 / p90 상부 / bull 불펍(그립 뒤) / bullak 불펍 AK식 / tube 튜브
+// hg 핸드가드: rail 레일 / wood 목재 / poly 폴리머 / a2 M16A2 원형 / short 짧은 / mp5 MP5식 / p90 / pump 펌프 / free 프리플로트
+// top: carry 캐리핸들 / opt 일체형 조준경 / gas 가스튜브+전방조준틀 / sight 레일  mz: a2 새장형 / akb 사선 제퇴기 / big 대형 제퇴기  sp: bipod 양각대 / sup 일체형 소음기
+const TD={ar:{L:300,bl:95,h:34,st:70,stk:'fix',mg:'stanag',hg:'rail',top:'',mz:''},br:{L:320,bl:105,h:38,st:72,stk:'fix',mg:'box',hg:'rail',top:'',mz:''},smg:{L:210,bl:55,h:32,st:50,stk:'tele',mg:'short',hg:'short',top:'',mz:''},
+ dmr:{L:340,bl:140,h:34,st:80,stk:'fix',mg:'box',hg:'rail',top:'',mz:'',sp:'bipod'},sr:{L:390,bl:180,h:30,st:90,stk:'bolt',mg:'short',hg:'free',top:'',mz:'',sp:'bipod'},sg:{L:310,bl:125,h:34,st:70,stk:'fix',mg:'tube',hg:'tube',top:'',mz:''},
+ lmg:{L:340,bl:120,h:42,st:72,stk:'fix',mg:'belt',hg:'rail',top:'carry',mz:'',sp:'bipod'},pt:{L:130,bl:0,h:28,st:0,pd:'std'}};
+const LOOK={m16a2:{L:330,bl:130,hg:'a2',top:'carry',mz:'a2'},m16a4:{L:330,bl:130,hg:'a2',top:'sight',mz:'a2'},m4a1:{stk:'tele',bl:80},mk18:{L:270,bl:55,stk:'tele'},rf416:{stk:'tele',bl:90},scarl:{stk:'fold',L:310},
+ g36ka2:{stk:'fold',hg:'poly',top:'opt',bl:85,mg:'g36'},auga3:{stk:'bull',hg:'poly',top:'opt',mg:'bull',bl:100,L:260},famas:{stk:'bull',hg:'poly',top:'carry',mg:'bull',bl:90,L:250},l85a2:{stk:'bull',hg:'poly',top:'opt',mg:'bull',bl:110,L:280},
+ c7a2:{hg:'a2',bl:120,mz:'a2'},type20:{stk:'tele'},stgw07k:{stk:'fold',hg:'poly',bl:85},ak5c:{stk:'fold',hg:'poly',mg:'ak',bl:95},
+ ak74m:{stk:'fold',hg:'wood',mg:'ak',mz:'akb',top:'gas',bl:105},ak105:{stk:'fold',hg:'wood',mg:'ak',mz:'akb',top:'gas',bl:70,L:270},aks74un:{stk:'wire',hg:'short',mg:'ak',mz:'akb',top:'gas',bl:35,L:240},
+ ak101:{stk:'fold',hg:'wood',mg:'ak',mz:'akb',top:'gas',bl:105},ak103:{stk:'fold',hg:'wood',mg:'ak',mz:'akb',top:'gas',bl:105},ots14:{stk:'bull',hg:'poly',mg:'bullak',bl:60,L:250},
+ asval:{stk:'wire',hg:'poly',mg:'box',sp:'sup',bl:50,L:260},sr3mp:{stk:'wire',hg:'short',mg:'box',sp:'sup',bl:40,L:230},
+ mk17:{stk:'fold',bl:105},sa58:{hg:'wood',top:'carry',mz:'a2',bl:110},
+ pp2000:{stk:'wire',L:180,bl:30},mp9n:{stk:'fold',L:190,bl:35},mp5a4:{stk:'fix',hg:'mp5',mg:'curved',bl:60,L:230},mp7a1:{L:190,bl:45},mp7a2:{L:190,bl:45},p90:{stk:'bull',hg:'p90',mg:'p90',bl:40,L:210},ump45:{stk:'fold',L:220,bl:50},sr2mp:{stk:'fold',L:185,bl:35},
+ m110:{stk:'tele',bl:150},m110a3:{stk:'tele',bl:150},g28:{stk:'tele',bl:150},ots03:{stk:'bull',hg:'poly',mg:'bull',top:'sight',bl:150,L:300},svds:{stk:'wood',hg:'wood',mg:'ak',mz:'a2',bl:160,sp:''},vss:{stk:'wood',hg:'wood',mg:'box',sp:'sup',bl:60,L:290},
+ m24:{bl:180},ultima:{bl:190},g22a2:{bl:190},m2010:{bl:180},l115a1:{bl:210,mz:'big',L:400},hecate:{bl:240,mz:'big',L:430,h:44},
+ m1014:{bl:100},m590:{hg:'pump',bl:105},saiga12:{stk:'fold',hg:'wood',mg:'box',bl:90,top:'gas'},m249:{bl:140,L:360},pkm:{stk:'wood',hg:'wood',mg:'belt',bl:160,top:'carry',L:380},
+ g17:{pd:'std'},hp:{pd:'1911',L:135},m17:{pd:'std'},m9:{pd:'1911'},m9a1:{pd:'1911'},mk25:{pd:'1911'},mk27:{pd:'std'},model75b:{pd:'1911'},v226r:{pd:'std'},v320:{pd:'std'},m45a1:{pd:'1911',L:140},usp45:{pd:'std',L:140},op1911:{pd:'1911',L:140},apb:{pd:'std',L:150},pm:{pd:'tiny',L:105},deagle:{pd:'deagle',L:170,h:36},python:{pd:'rev',L:150,h:34}};
+const fmodes=g=>g.mode=='auto'?['auto','semi']:g.mode=='burst'?['burst','semi']:['semi'];
+module.exports={LOOK,TD,fmodes,GUNS,MELEE,SIGHT,ATT,GEAR,EAR,VEST,GLV,defAtt,ok};
